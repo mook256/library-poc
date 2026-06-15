@@ -16,7 +16,7 @@ function validateForm(data: UpdateRequestData): FormErrors {
   if (!data.senderName.trim()) errors.senderName = 'กรุณากรอกชื่อผู้ส่ง'
   if (!data.senderEmail.trim()) {
     errors.senderEmail = 'กรุณากรอกอีเมล'
-  } else if (!/^[^s@]+@[^s@]+.[^s@]+$/.test(data.senderEmail)) {
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.senderEmail)) {
     errors.senderEmail = 'รูปแบบอีเมลไม่ถูกต้อง'
   }
   if (!data.details.trim()) errors.details = 'กรุณากรอกรายละเอียด'
