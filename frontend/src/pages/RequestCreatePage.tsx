@@ -1,5 +1,16 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
+import Button from '@mui/material/Button'
+import Paper from '@mui/material/Paper'
+import TextField from '@mui/material/TextField'
+import MenuItem from '@mui/material/MenuItem'
+import IconButton from '@mui/material/IconButton'
+import CircularProgress from '@mui/material/CircularProgress'
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded'
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded'
+import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded'
 import { createRequest } from '../api/requestApi'
 import { REQUEST_TYPE_OPTIONS } from '../types/request'
 import type { CreateRequestData, RequestType } from '../types/request'
@@ -49,114 +60,118 @@ export function RequestCreatePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-primary-800 shadow-lg">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center gap-3">
-          <button onClick={() => navigate('/')} className="text-primary-200 hover:text-white transition-colors">
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <div>
-            <h1 className="text-xl font-bold text-white">เพิ่ม Request ใหม่</h1>
-            <p className="text-primary-200 text-sm">กรอกข้อมูลให้ครบทุกช่อง</p>
-          </div>
-        </div>
-      </header>
+    <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
 
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="card space-y-6">
-            <div>
-              <label className="form-label">หัวข้อ Request <span className="text-red-500">*</span></label>
-              <input
-                type="text"
-                className={errors.title ? 'form-input-error' : 'form-input'}
-                placeholder="กรอกหัวข้อ Request"
-                value={form.title}
-                onChange={e => handleChange('title', e.target.value)}
+      {/* ── Page header ─────────────────────────────── */}
+      <Box sx={{
+        bgcolor: 'background.paper',
+        borderBottom: '1px solid',
+        borderColor: 'divider',
+        px: { xs: 3, md: 4 },
+        py: 2,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1.5,
+        boxShadow: '0 1px 4px rgba(15,30,53,0.05)',
+      }}>
+        <IconButton
+          onClick={() => navigate('/')}
+          size="small"
+          sx={{
+            color: 'text.secondary', bgcolor: '#f0f4fa',
+            '&:hover': { bgcolor: '#e2eaf3', color: 'text.primary' },
+            transition: 'all 0.15s ease',
+          }}
+        >
+          <ArrowBackRoundedIcon sx={{ fontSize: 18 }} />
+        </IconButton>
+        <Box sx={{
+          width: 36, height: 36, bgcolor: '#eff6ff', borderRadius: 2,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+        }}>
+          <AddCircleOutlineRoundedIcon sx={{ color: '#1a6fd4', fontSize: 20 }} />
+        </Box>
+        <Box>
+          <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1.05rem', lineHeight: 1.2 }}>
+            เพิ่ม Request ใหม่
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.78rem', mt: 0.1 }}>
+            กรอกข้อมูลให้ครบทุกช่อง
+          </Typography>
+        </Box>
+      </Box>
+
+      {/* ── Content ─────────────────────────────────── */}
+      <Box sx={{ p: { xs: 2.5, md: 4 }, flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <Box sx={{ width: '100%', maxWidth: 720 }}>
+          <Paper sx={{ overflow: 'hidden' }}>
+            <Box sx={{ height: 4, background: 'linear-gradient(90deg, #1a6fd4 0%, #7c3aed 50%, #22c55e 100%)' }} />
+
+            <Box sx={{ px: 4, pt: 3, pb: 2.5, borderBottom: '1px solid', borderColor: 'divider', display: 'flex', alignItems: 'center', gap: 1.5 }}>
+              <Box sx={{ width: 38, height: 38, bgcolor: '#eff6ff', borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <AddCircleOutlineRoundedIcon sx={{ color: '#1a6fd4', fontSize: 22 }} />
+              </Box>
+              <Box>
+                <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.3 }}>แบบฟอร์มคำขอบริการ</Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>ช่องที่มี * จำเป็นต้องกรอก</Typography>
+              </Box>
+            </Box>
+
+            <Box component="form" onSubmit={handleSubmit} noValidate sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 3 }}>
+              <TextField
+                label="หัวข้อ Request" required fullWidth
+                placeholder="กรอกหัวข้อของคำขอบริการ"
+                value={form.title} onChange={e => handleChange('title', e.target.value)}
+                error={!!errors.title} helperText={errors.title}
               />
-              {errors.title && <p className="form-error"><svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>{errors.title}</p>}
-            </div>
 
-            <div>
-              <label className="form-label">ประเภท Request <span className="text-red-500">*</span></label>
-              <select
-                className={errors.type ? 'form-input-error' : 'form-input'}
-                value={form.type}
-                onChange={e => handleChange('type', e.target.value)}
+              <TextField
+                select label="ประเภทบริการ" required fullWidth
+                value={form.type} onChange={e => handleChange('type', e.target.value)}
+                error={!!errors.type} helperText={errors.type}
               >
-                <option value="">-- เลือกประเภท --</option>
+                <MenuItem value="">-- เลือกประเภทบริการ --</MenuItem>
                 {REQUEST_TYPE_OPTIONS.map(opt => (
-                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  <MenuItem key={opt.value} value={opt.value}>{opt.label}</MenuItem>
                 ))}
-              </select>
-              {errors.type && <p className="form-error"><svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>{errors.type}</p>}
-            </div>
+              </TextField>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="form-label">ชื่อผู้ส่ง <span className="text-red-500">*</span></label>
-                <input
-                  type="text"
-                  className={errors.senderName ? 'form-input-error' : 'form-input'}
-                  placeholder="ชื่อ-นามสกุล"
-                  value={form.senderName}
-                  onChange={e => handleChange('senderName', e.target.value)}
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 3 }}>
+                <TextField
+                  label="ชื่อผู้ส่ง" required fullWidth placeholder="ชื่อ-นามสกุล"
+                  value={form.senderName} onChange={e => handleChange('senderName', e.target.value)}
+                  error={!!errors.senderName} helperText={errors.senderName}
                 />
-                {errors.senderName && <p className="form-error"><svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>{errors.senderName}</p>}
-              </div>
-              <div>
-                <label className="form-label">อีเมลผู้ส่ง <span className="text-red-500">*</span></label>
-                <input
-                  type="email"
-                  className={errors.senderEmail ? 'form-input-error' : 'form-input'}
-                  placeholder="email@example.com"
-                  value={form.senderEmail}
-                  onChange={e => handleChange('senderEmail', e.target.value)}
+                <TextField
+                  label="อีเมลผู้ส่ง" type="email" required fullWidth placeholder="example@domain.com"
+                  value={form.senderEmail} onChange={e => handleChange('senderEmail', e.target.value)}
+                  error={!!errors.senderEmail} helperText={errors.senderEmail}
                 />
-                {errors.senderEmail && <p className="form-error"><svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>{errors.senderEmail}</p>}
-              </div>
-            </div>
+              </Box>
 
-            <div>
-              <label className="form-label">รายละเอียด <span className="text-red-500">*</span></label>
-              <textarea
-                rows={5}
-                className={errors.details ? 'form-input-error resize-none' : 'form-input resize-none'}
+              <TextField
+                label="รายละเอียด" required fullWidth multiline rows={5}
                 placeholder="อธิบายรายละเอียดของคำขอบริการ..."
-                value={form.details}
-                onChange={e => handleChange('details', e.target.value)}
+                value={form.details} onChange={e => handleChange('details', e.target.value)}
+                error={!!errors.details} helperText={errors.details}
               />
-              {errors.details && <p className="form-error"><svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>{errors.details}</p>}
-            </div>
 
-            <div className="flex gap-3 justify-end pt-2 border-t border-gray-100">
-              <button type="button" className="btn-secondary px-6 py-2.5 text-sm" onClick={() => navigate('/')} disabled={loading}>
-                ยกเลิก
-              </button>
-              <button type="submit" className="btn-success px-6 py-2.5 text-sm" disabled={loading}>
-                {loading ? (
-                  <span className="flex items-center gap-2">
-                    <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                    </svg>
-                    กำลังบันทึก...
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2">
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    บันทึก
-                  </span>
-                )}
-              </button>
-            </div>
-          </div>
-        </form>
-      </main>
-    </div>
+              <Box sx={{ display: 'flex', gap: 2, justifyContent: 'flex-end', pt: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+                <Button variant="outlined" color="inherit" onClick={() => navigate('/')} disabled={loading} sx={{ px: 3 }}>
+                  ยกเลิก
+                </Button>
+                <Button
+                  type="submit" variant="contained" color="success" disabled={loading}
+                  sx={{ px: 3 }}
+                  startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <CheckRoundedIcon />}
+                >
+                  {loading ? 'กำลังบันทึก...' : 'บันทึก'}
+                </Button>
+              </Box>
+            </Box>
+          </Paper>
+        </Box>
+      </Box>
+    </Box>
   )
 }

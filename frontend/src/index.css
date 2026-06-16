@@ -1,45 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
-@layer base {
-  html {
-    font-family: 'Sarabun', sans-serif;
-  }
-  body {
-    @apply bg-gray-50 text-gray-900;
-  }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
-  }
-  .btn-primary {
-    @apply btn bg-primary-500 text-white hover:bg-primary-700 focus:ring-primary-500;
-  }
-  .btn-secondary {
-    @apply btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 focus:ring-gray-300;
-  }
-  .btn-danger {
-    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
-  }
-  .btn-success {
-    @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500;
-  }
-  .form-label {
-    @apply block text-sm font-semibold text-gray-700 mb-1.5;
-  }
-  .form-input {
-    @apply w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
-  }
-  .form-input-error {
-    @apply form-input border-red-400 focus:ring-red-400;
-  }
-  .form-error {
-    @apply mt-1 text-xs text-red-600 flex items-center gap-1;
-  }
-  .card {
-    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
-  }
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
+
+.tr-1  { animation: fadeUp .35s .04s both; }
+.tr-2  { animation: fadeUp .35s .08s both; }
+.tr-3  { animation: fadeUp .35s .12s both; }
+.tr-4  { animation: fadeUp .35s .16s both; }
+.tr-5  { animation: fadeUp .35s .20s both; }
+.tr-6  { animation: fadeUp .35s .24s both; }
+.tr-7  { animation: fadeUp .35s .28s both; }
+.tr-8  { animation: fadeUp .35s .32s both; }
+.tr-9  { animation: fadeUp .35s .36s both; }
+.tr-10 { animation: fadeUp .35s .40s both; }
+
+.toast-slide { animation: slideInRight .28s ease both; }

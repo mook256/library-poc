@@ -1,3 +1,7 @@
+import MuiPagination from '@mui/material/Pagination'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
+
 interface PaginationProps {
   page: number
   totalPages: number
@@ -13,47 +17,39 @@ export function Pagination({ page, totalPages, totalItems, pageSize, onPageChang
   const end = Math.min(page * pageSize, totalItems)
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-1 py-4">
-      <p className="text-sm text-gray-600">
-        แสดง <span className="font-semibold text-gray-900">{start}–{end}</span> จากทั้งหมด{' '}
-        <span className="font-semibold text-gray-900">{totalItems}</span> รายการ
-      </p>
-      <div className="flex items-center gap-1.5">
-        <button
-          onClick={() => onPageChange(page - 1)}
-          disabled={page <= 1}
-          className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
-          <button
-            key={p}
-            onClick={() => onPageChange(p)}
-            className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition-all ${
-              p === page
-                ? 'bg-primary-500 text-white shadow-sm'
-                : 'border border-gray-300 text-gray-700 hover:bg-gray-50'
-            }`}
-          >
-            {p}
-          </button>
-        ))}
-        <button
-          onClick={() => onPageChange(page + 1)}
-          disabled={page >= totalPages}
-          className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-      <p className="text-sm text-gray-600">
-        หน้า <span className="font-semibold text-gray-900">{page}</span> / {totalPages}
-      </p>
-    </div>
+    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 2, py: 2.5 }}>
+      <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.82rem' }}>
+        แสดง{' '}
+        <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>{start}–{end}</Box>
+        {' '}จาก{' '}
+        <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>{totalItems}</Box>
+        {' '}รายการ
+      </Typography>
+      <MuiPagination
+        count={totalPages}
+        page={page}
+        onChange={(_, p) => onPageChange(p)}
+        color="primary"
+        shape="rounded"
+        size="small"
+        sx={{
+          '& .MuiPaginationItem-root': {
+            fontSize: '0.82rem',
+            fontWeight: 600,
+            borderRadius: 2,
+          },
+          '& .Mui-selected': {
+            background: 'linear-gradient(135deg, #1a6fd4, #2d88e8) !important',
+            color: 'white',
+            boxShadow: '0 2px 6px rgba(26, 111, 212, 0.3)',
+          },
+        }}
+      />
+      <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.82rem' }}>
+        หน้า{' '}
+        <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>{page}</Box>
+        {' '}/ {totalPages}
+      </Typography>
+    </Box>
   )
 }
